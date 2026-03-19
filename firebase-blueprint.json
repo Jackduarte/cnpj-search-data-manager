@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Company": {
+      "title": "Empresa",
+      "description": "Dados cadastrais da empresa",
+      "type": "object",
+      "properties": {
+        "cnpj": { "type": "string", "description": "CNPJ apenas números" },
+        "inscricao_estadual": { "type": "string" },
+        "nome_empresarial": { "type": "string" },
+        "nome_fantasia": { "type": "string" },
+        "natureza_juridica": { "type": "string" },
+        "tipo_logradouro": { "type": "string" },
+        "nome_logradouro": { "type": "string" },
+        "numero_logradouro": { "type": "string" },
+        "complemento_logradouro": { "type": "string" },
+        "cep": { "type": "string" },
+        "bairro": { "type": "string" },
+        "municipio": { "type": "string" },
+        "uf": { "type": "string" },
+        "situacao_cadastral": { "type": "string" },
+        "data_situacao_cadastral": { "type": "string" },
+        "ocorrencia_fiscal": { "type": "string" },
+        "regime_apuracao": { "type": "string" },
+        "atividade_economica": { "type": "string" }
+      },
+      "required": ["cnpj", "nome_empresarial"]
+    },
+    "ImportHistory": {
+      "title": "Histórico de Importação",
+      "description": "Registro de cada processo de importação realizado",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" },
+        "count": { "type": "integer" },
+        "filename": { "type": "string" },
+        "error": { "type": "string" }
+      },
+      "required": ["date", "status", "count", "filename"]
+    }
+  },
+  "firestore": {
+    "/companies/{cnpj}": {
+      "schema": "Company",
+      "description": "Coleção de empresas indexadas pelo CNPJ"
+    },
+    "/import_history/{id}": {
+      "schema": "ImportHistory",
+      "description": "Histórico de importações de arquivos"
+    }
+  }
+}

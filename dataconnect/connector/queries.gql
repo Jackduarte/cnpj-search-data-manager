@@ -1,0 +1,84 @@
+# Operações para o CNPJ Search Pro
+
+# Busca por CNPJ exato
+query GetCompanyByCnpj($cnpj: String!) @auth(level: PUBLIC) {
+  company(cnpj: $cnpj) {
+    cnpj
+    inscricaoEstadual
+    nomeEmpresarial
+    nomeFantasia
+    naturezaJuridica
+    tipoLogradouro
+    nomeLogradouro
+    numeroLogradouro
+    complementoLogradouro
+    cep
+    bairro
+    municipio
+    uf
+    situacaoCadastral
+    dataSituacaoCadastral
+    ocorrenciaFiscal
+    regimeApuracao
+    atividadeEconomica
+  }
+}
+
+# Busca avançada com filtros
+query ListCompanies(
+  $nome: String,
+  $municipio: String,
+  $uf: String,
+  $limit: Int = 50
+) @auth(level: PUBLIC) {
+  companies(
+    where: {
+      nomeEmpresarial: { contains: $nome },
+      municipio: { eq: $municipio },
+      uf: { eq: $uf }
+    },
+    limit: $limit
+  ) {
+    cnpj
+    nomeEmpresarial
+    nomeFantasia
+    municipio
+    uf
+    situacaoCadastral
+  }
+}
+
+# Busca o histórico de importação mais recente
+query GetLatestImport @auth(level: PUBLIC) {
+  importHistories(orderBy: [{ date: DESC }], limit: 1) {
+    date
+    status
+    count
+    filename
+    error
+  }
+}
+
+# Upsert de empresa (usado na importação)
+mutation UpsertCompany($data: Company_UpsertInput!) @auth(level: PUBLIC) {
+  company_upsert(data: $data) {
+    cnpj
+  }
+}
+
+# Registrar histórico de importação
+mutation CreateImportHistory(
+  $status: String!,
+  $count: Int!,
+  $filename: String!,
+  $error: String
+) @auth(level: PUBLIC) {
+  importHistory_insert(data: {
+    status: $status,
+    count: $count,
+    filename: $filename,
+    error: $error
+  }) {
+    id
+  }
+}

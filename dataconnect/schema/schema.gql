@@ -1,0 +1,31 @@
+# Esquema para o CNPJ Search Pro
+
+type Company @table(name: "companies", key: ["cnpj"]) {
+  cnpj: String!
+  inscricaoEstadual: String
+  nomeEmpresarial: String!
+  nomeFantasia: String
+  naturezaJuridica: String
+  tipoLogradouro: String
+  nomeLogradouro: String
+  numeroLogradouro: String
+  complementoLogradouro: String
+  cep: String
+  bairro: String
+  municipio: String
+  uf: String
+  situacaoCadastral: String
+  dataSituacaoCadastral: String
+  ocorrenciaFiscal: String
+  regimeApuracao: String
+  atividadeEconomica: String
+}
+
+type ImportHistory @table(name: "import_history") {
+  id: UUID! @default(expr: "uuidV4()")
+  date: Timestamp! @default(expr: "request.time")
+  status: String!
+  count: Int!
+  filename: String!
+  error: String
+}

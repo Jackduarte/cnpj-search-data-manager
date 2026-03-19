@@ -1,0 +1,5 @@
+connectorId: "default"
+generate:
+  javascriptSdk:
+    outputDir: "../sdk/javascript"
+    package: "@cnpj-search/sdk"

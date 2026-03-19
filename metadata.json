@@ -1,0 +1,5 @@
+{
+  "name": "CNPJ Search & Data Manager",
+  "description": "Uma solução completa para consulta de CNPJ, busca avançada por filtros e gerenciamento de base de dados via upload de arquivos.",
+  "requestFramePermissions": []
+}

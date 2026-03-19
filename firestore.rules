@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: companies
+    // Document ID: cnpj (string)
+    // Fields: cnpj, nome_empresarial, etc.
+    //
+    // Collection: import_history
+    // Document ID: auto-generated
+    // Fields: date, status, count, filename, error
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "jackson20.duarte@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidCompany(data) {
+      return data.keys().hasAll(['cnpj', 'nome_empresarial']) &&
+             data.cnpj is string && data.cnpj.size() >= 14 &&
+             data.nome_empresarial is string && data.nome_empresarial.size() > 0;
+    }
+
+    // Rules
+    match /companies/{cnpj} {
+      // Authenticated users can read/search
+      allow read: if isAuthenticated();
+      // Only admin can write (import)
+      allow write: if isAdmin() && isValidCompany(request.resource.data);
+    }
+
+    match /import_history/{id} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+  }
+}

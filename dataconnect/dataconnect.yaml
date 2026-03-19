@@ -1,0 +1,7 @@
+specVersion: "v1beta"
+serviceId: "gen-lang-client-0927009051-service"
+location: "us-east4"
+schema:
+  source: "schema"
+connectorDirs:
+  - "connector"
